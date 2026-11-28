@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 3947: Maximum Number of Items From Sale II
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 3947: Maximum Number of Items From Sale II (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                You are given a 2D integer array items, where items[i] = [factor_i, price_i] describes the
+                i-th item, and an integer budget. You can buy any number of copies of each item, with total
+                spending at most budget. Each purchased copy can unlock at most one free copy of a different
+                item whose factor is a multiple of its factor. Each (purchased type, free type) pair yields at
+                most one free copy in total, no matter how many copies of the purchased type you buy. Return
+                the maximum total number of copies you can end up with, counting both purchased and free
+                copies.
+            </p>
+            <p><strong>Example:</strong>
+                Input: items = [[1,6],[2,4],[3,5]], budget = 19<br>
+                Output: 5<br>
+                Explanation: Buy two copies of item 0 and one copy of item 1, for a cost of 16 (within the
+                budget of 19). Each copy of item 0 unlocks one free item: one copy of item 1 and one copy of
+                item 2, since factor 1 divides factors 2 and 3. That gives 3 purchased copies plus 2 free
+                copies, for a total of 5.
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class Solution {
+public:
+    long long maximumSaleItems(vector&lt;vector&lt;int&gt;&gt;&amp; items, int budget) {
+        int n = items.size();
+        vector&lt;int&gt; freq(n + 1, 0);
+        int mn = 2e9;
+
+        for (const auto&amp; x : items) {
+            freq[x[0]]++;
+            mn = min(mn, x[1]);
+        }
+
+        vector&lt;int&gt; div(n + 1, 0);
+        for (int i = 1; i &lt;= n; i++) {
+            if (freq[i] == 0) continue;
+            for (int j = i; j &lt;= n; j += i) {
+                div[i] += freq[j];
+            }
+        }
+
+        vector&lt;pair&lt;int, int&gt;&gt; v;
+        v.reserve(n);
+
+        for (const auto&amp; x : items) {
+            v.push_back({x[1], div[x[0]] - 1});
+        }
+
+        sort(v.begin(), v.end());
+
+        long long rem = budget, ans = 0;
+
+        for (const auto&amp; [p, c] : v) {
+            if (p &gt;= 2LL * mn) break;
+            if (c &lt;= 0) continue;
+
+            long long k = min((long long)c, rem / p);
+            ans += 2 * k;
+            rem -= k * p;
+
+            if (k &lt; c) break;
+        }
+
+        ans += rem / mn;
+        return ans;
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
