@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 2076: Process Restricted Friend Requests
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 2076: Process Restricted Friend Requests (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                You are given an integer n indicating there are n people numbered from 0 to n - 1. You are
+                also given a 0-indexed 2D integer array restrictions, where restrictions[i] = [xi, yi] means
+                that person xi and person yi cannot become friends, either directly or indirectly through
+                other people. Initially, no one is friends with each other. You are given a list of friend
+                requests as a 0-indexed 2D integer array requests, where requests[j] = [uj, vj] is a friend
+                request between person uj and person vj. A friend request is successful if uj and vj can be
+                friends. Each friend request is processed in the given order (i.e., requests[j] occurs before
+                requests[j + 1]), and upon a successful request, uj and vj become direct friends for all
+                future friend requests. Return a boolean array result, where each result[j] is true if the
+                jth friend request is successful or false if it is not. A request between two people who are
+                already friends counts as successful.
+            </p>
+            <p><strong>Example:</strong>
+                Input: n = 3, restrictions = [[0,1]], requests = [[0,2],[2,1]]<br>
+                Output: [true,false]<br>
+                Explanation: Persons 0 and 2 become friends, so the first request succeeds. Making 2 and 1
+                friends would indirectly link 0 and 1 (1 - 2 - 0), which violates the restriction, so the
+                second request fails.
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class Solution {
+public:
+    vector&lt;int&gt; par, sz;
+
+    int find(int x) {
+        while (par[x] != x) {
+            par[x] = par[par[x]];
+            x = par[x];
+        }
+        return x;
+    }
+
+    vector&lt;bool&gt; friendRequests(int n, vector&lt;vector&lt;int&gt;&gt;&amp; restrictions, vector&lt;vector&lt;int&gt;&gt;&amp; requests) {
+        par.resize(n);
+        sz.assign(n, 1);
+        iota(par.begin(), par.end(), 0);
+
+        vector&lt;bool&gt; ans(requests.size(), false);
+
+        for (int i = 0; i &lt; (int)requests.size(); i++) {
+            int u = find(requests[i][0]);
+            int v = find(requests[i][1]);
+
+            if (u == v) {
+                ans[i] = true;
+                continue;
+            }
+
+            bool valid = true;
+
+            for (auto&amp; r : restrictions) {
+                int a = find(r[0]);
+                int b = find(r[1]);
+
+                if ((a == u &amp;&amp; b == v) || (a == v &amp;&amp; b == u)) {
+                    valid = false;
+                    break;
+                }
+            }
+
+            if (valid) {
+                if (sz[u] &lt; sz[v]) swap(u, v);
+                par[v] = u;
+                sz[u] += sz[v];
+                ans[i] = true;
+            }
+        }
+
+        return ans;
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
