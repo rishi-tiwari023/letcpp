@@ -1810,6 +1810,15 @@
             "spaceComplexity": "O(n)"
         },
         {
+            "id": 2076,
+            "title": "Process Restricted Friend Requests",
+            "route": "/2076",
+            "difficulty": "Medium",
+            "description": "You are given an integer n indicating there are n people numbered from 0 to n - 1. You are also given a 0-indexed 2D integer array restrictions, where restrictions[i] = [xi, yi] means that person x...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 2078,
             "title": "Two Furthest Houses With Different Colors",
             "route": "/2078",
@@ -4313,5 +4322,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-11-28"
+    "lastUpdated": "2026-11-29"
 }
