@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 1357: Apply Discount Every n Orders
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 1357: Apply Discount Every n Orders (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                A supermarket sells products, each with an ID and a price. A customer's bill is the sum of
+                each purchased product's price times its amount. Every nth customer receives a percentage
+                discount on the total bill. Implement the Cashier class: Cashier(int n, int discount,
+                int[] products, int[] prices) initializes the object with the discount rule, the list of
+                products, and their prices, and double getBill(int[] product, int[] amount) returns the
+                final bill for the current customer, with the discount applied if this customer is the nth
+                one. Answers within 10^-5 of the actual answer are accepted.
+            </p>
+            <p><strong>Example:</strong>
+                Input: Cashier(3, 50, [1,2,3,4,5,6,7], [100,200,300,400,300,200,100]), then
+                getBill([1,2], [1,2])<br>
+                Output: 500.0<br>
+                Explanation: This is the first customer, so no discount applies. The bill is
+                1 * 100 + 2 * 200 = 500.
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class Cashier {
+    int n, d, cnt;
+    int p[201];
+
+public:
+    Cashier(int n, int discount, vector&lt;int&gt;&amp; products, vector&lt;int&gt;&amp; prices) {
+        this-&gt;n = n;
+        d = discount;
+        cnt = 0;
+
+        for (int i = 0; i &lt; 201; i++) p[i] = 0;
+        for (int i = 0; i &lt; products.size(); i++) {
+            p[products[i]] = prices[i];
+        }
+    }
+
+    double getBill(vector&lt;int&gt; product, vector&lt;int&gt; amount) {
+        cnt++;
+        long long sum = 0;
+
+        for (int i = 0; i &lt; product.size(); i++) {
+            sum += 1LL * p[product[i]] * amount[i];
+        }
+
+        if (cnt % n == 0) {
+            return sum * (100 - d) / 100.0;
+        }
+
+        return (double)sum;
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
