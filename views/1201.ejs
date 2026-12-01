@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 1201: Ugly Number III
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 1201: Ugly Number III (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                An ugly number is a positive integer that is divisible by a, b, or c. Given four integers n,
+                a, b, and c, return the nth ugly number.
+            </p>
+            <p><strong>Example:</strong>
+                Input: n = 3, a = 2, b = 3, c = 5<br>
+                Output: 4<br>
+                Explanation: The ugly numbers in order are 2, 3, 4, 5, 6, 8, 9, 10, and so on. The 3rd one
+                is 4.
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class Solution {
+public:
+    long long getGcd(long long a, long long b) {
+        return b == 0 ? a : getGcd(b, a % b);
+    }
+
+    long long getLcm(long long a, long long b) {
+        return a / getGcd(a, b) * b;
+    }
+
+    int nthUglyNumber(int n, int a, int b, int c) {
+        long long x = a, y = b, z = c;
+        long long xy = getLcm(x, y), xz = getLcm(x, z);
+        long long yz = getLcm(y, z), xyz = getLcm(xy, z);
+
+        long long lo = 1, hi = 2000000000;
+
+        while (lo &lt; hi) {
+            long long mid = lo + (hi - lo) / 2;
+
+            long long cnt = mid / x + mid / y + mid / z
+                          - mid / xy - mid / xz - mid / yz
+                          + mid / xyz;
+
+            if (cnt &gt;= n) hi = mid;
+            else lo = mid + 1;
+        }
+
+        return (int)lo;
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
