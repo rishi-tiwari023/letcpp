@@ -775,6 +775,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 1202,
+            "title": "Smallest String With Swaps",
+            "route": "/1202",
+            "difficulty": "Medium",
+            "description": "You are given a string s and an array of pairs, where pairs[i] = [a, b] indicates two 0-indexed indices of the string. You can swap the characters at any pair of indices in the given pairs any numb...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 1254,
             "title": "Number of Closed Islands",
             "route": "/1254",
@@ -4340,5 +4349,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-01"
+    "lastUpdated": "2026-12-02"
 }
