@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 1202: Smallest String With Swaps
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 1202: Smallest String With Swaps (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                You are given a string s and an array of pairs, where pairs[i] = [a, b] indicates two
+                0-indexed indices of the string. You can swap the characters at any pair of indices in the
+                given pairs any number of times. Return the lexicographically smallest string that s can be
+                changed to after using the swaps.
+            </p>
+            <p><strong>Example:</strong>
+                Input: s = "dcab", pairs = [[0,3],[1,2]]<br>
+                Output: "bacd"<br>
+                Explanation: Swap s[0] and s[3], so s = "bcad". Then swap s[1] and s[2], so s = "bacd".
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class DSU {
+    vector&lt;int&gt; par, rnk;
+
+public:
+    DSU(int n) : par(n), rnk(n, 0) {
+        iota(par.begin(), par.end(), 0);
+    }
+
+    int find(int x) {
+        while (par[x] != x) x = par[x] = par[par[x]];
+        return x;
+    }
+
+    void unite(int x, int y) {
+        x = find(x), y = find(y);
+        if (x == y) return;
+        if (rnk[x] &lt; rnk[y]) swap(x, y);
+        par[y] = x;
+        if (rnk[x] == rnk[y]) rnk[x]++;
+    }
+};
+
+class Solution {
+public:
+    string smallestStringWithSwaps(string s, vector&lt;vector&lt;int&gt;&gt;&amp; pairs) {
+        int n = s.size();
+        DSU dsu(n);
+
+        for (auto&amp; p : pairs) dsu.unite(p[0], p[1]);
+
+        vector&lt;int&gt; rt(n);
+        vector&lt;string&gt; groups(n);
+
+        for (int i = 0; i &lt; n; i++)
+            groups[rt[i] = dsu.find(i)] += s[i];
+
+        for (auto&amp; str : groups)
+            ranges::sort(str, greater{});
+
+        for (int i = 0; i &lt; n; i++) {
+            s[i] = groups[rt[i]].back();
+            groups[rt[i]].pop_back();
+        }
+
+        return s;
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
