@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 1203: Sort Items by Groups Respecting Dependencies
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 1203: Sort Items by Groups Respecting Dependencies (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                There are n items, each belonging to zero or one of m groups. group[i] is the group of item i,
+                or -1 if it belongs to no group. Items and groups are 0-indexed. beforeItems[i] is a list of
+                items that must come before item i in the final order. Return a sorted list of all n items
+                such that every item's group members are contiguous and every dependency is respected. If no
+                valid order exists, return an empty list.
+            </p>
+            <p><strong>Example:</strong>
+                Input: n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1],
+                beforeItems = [[],[6],[5],[6],[3,6],[],[],[]]<br>
+                Output: [6,3,4,1,5,2,0,7]<br>
+                Explanation: Items in group 0 (3, 4, 6) come before items in group 1 (2, 5), and the
+                dependencies among items are satisfied within that order.
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class Solution {
+    vector&lt;int&gt; topoSort(const vector&lt;vector&lt;int&gt;&gt;&amp; adj, vector&lt;int&gt;&amp; indegree) {
+        int n = adj.size();
+        queue&lt;int&gt; q;
+        vector&lt;int&gt; res;
+
+        for (int i = 0; i &lt; n; i++) {
+            if (indegree[i] == 0) q.push(i);
+        }
+
+        while (!q.empty()) {
+            int u = q.front();
+            q.pop();
+            res.push_back(u);
+
+            for (int v : adj[u]) {
+                if (--indegree[v] == 0) q.push(v);
+            }
+        }
+
+        return res.size() == n ? res : vector&lt;int&gt;{};
+    }
+
+public:
+    vector&lt;int&gt; sortItems(int n, int m, vector&lt;int&gt;&amp; group, vector&lt;vector&lt;int&gt;&gt;&amp; beforeItems) {
+        int totalGroups = m;
+
+        for (int i = 0; i &lt; n; i++) {
+            if (group[i] == -1) group[i] = totalGroups++;
+        }
+
+        vector&lt;vector&lt;int&gt;&gt; itemAdj(n), groupAdj(totalGroups);
+        vector&lt;int&gt; itemIndegree(n, 0), groupIndegree(totalGroups, 0);
+
+        for (int i = 0; i &lt; n; i++) {
+            for (int prev : beforeItems[i]) {
+                itemAdj[prev].push_back(i);
+                itemIndegree[i]++;
+
+                int u = group[prev], v = group[i];
+
+                if (u != v) {
+                    groupAdj[u].push_back(v);
+                    groupIndegree[v]++;
+                }
+            }
+        }
+
+        vector&lt;int&gt; groupOrder = topoSort(groupAdj, groupIndegree);
+        vector&lt;int&gt; itemOrder = topoSort(itemAdj, itemIndegree);
+
+        if (groupOrder.empty() || itemOrder.empty()) return {};
+
+        vector&lt;vector&lt;int&gt;&gt; buckets(totalGroups);
+
+        for (int item : itemOrder) {
+            buckets[group[item]].push_back(item);
+        }
+
+        vector&lt;int&gt; ans;
+        ans.reserve(n);
+
+        for (int g : groupOrder) {
+            for (int item : buckets[g]) {
+                ans.push_back(item);
+            }
+        }
+
+        return ans;
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
