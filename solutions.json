@@ -784,6 +784,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 1203,
+            "title": "Sort Items by Groups Respecting Dependencies",
+            "route": "/1203",
+            "difficulty": "Medium",
+            "description": "There are n items, each belonging to zero or one of m groups. group[i] is the group of item i, or -1 if it belongs to no group. Items and groups are 0-indexed. beforeItems[i] is a list of items tha...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 1254,
             "title": "Number of Closed Islands",
             "route": "/1254",
@@ -4349,5 +4358,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
 }
