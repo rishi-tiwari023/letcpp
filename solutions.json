@@ -4258,6 +4258,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 3884,
+            "title": "First Matching Character From Both Ends",
+            "route": "/3884",
+            "difficulty": "Medium",
+            "description": "You are given a 0-indexed string s. Find the smallest index i such that s[i] equals s[n - 1 - i], where n is the length of s. If no such index exists, return -1.",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 3886,
             "title": "Sum of Sortable Integers",
             "route": "/3886",
@@ -4358,5 +4367,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-03"
+    "lastUpdated": "2026-12-04"
 }
