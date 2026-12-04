@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 3884: First Matching Character From Both Ends
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 3884: First Matching Character From Both Ends (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                You are given a 0-indexed string s. Find the smallest index i such that s[i] equals
+                s[n - 1 - i], where n is the length of s. If no such index exists, return -1.
+            </p>
+            <p><strong>Example:</strong>
+                Input: s = "abcab"<br>
+                Output: 2<br>
+                Explanation: s[0] = 'a' and s[4] = 'b' do not match, s[1] = 'b' and s[3] = 'a' do not
+                match, but s[2] = 'c' and s[2] = 'c' match, so the answer is 2.
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class Solution {
+public:
+    int firstMatchingIndex(string&amp; s) {
+        int left = 0, right = s.size() - 1;
+        for (; left &lt;= right; left++, right--)
+            if (s[left] == s[right]) return left;
+        return -1;
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
