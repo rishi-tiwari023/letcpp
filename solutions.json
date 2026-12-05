@@ -3601,6 +3601,15 @@
             "spaceComplexity": "O(V log V)"
         },
         {
+            "id": 3561,
+            "title": "Resulting String After Adjacent Removals",
+            "route": "/3561",
+            "difficulty": "Medium",
+            "description": "You are given a string s consisting of lowercase English letters. You may repeatedly remove any two adjacent characters whose letters are consecutive in the alphabet, where 'a' and 'z' also count a...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 3562,
             "title": "Maximum Profit from Trading Stocks with Discounts",
             "route": "/3562",
@@ -4367,5 +4376,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-04"
+    "lastUpdated": "2026-12-05"
 }
