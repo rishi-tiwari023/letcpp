@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 3561: Resulting String After Adjacent Removals
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 3561: Resulting String After Adjacent Removals (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                You are given a string s consisting of lowercase English letters. You may repeatedly remove
+                any two adjacent characters whose letters are consecutive in the alphabet, where 'a' and 'z'
+                also count as consecutive. Remove such pairs as long as possible, and return the resulting
+                string. Removals can create new adjacent pairs, which may also be removed.
+            </p>
+            <p><strong>Example:</strong>
+                Input: s = "abc"<br>
+                Output: "c"<br>
+                Explanation: Remove "ab" since 'a' and 'b' are consecutive, leaving "c".
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class Solution {
+public:
+    string resultingString(string s) {
+        string res;
+        for (char c : s) {
+            if (!res.empty()) {
+                int d = abs(res.back() - c);
+                if (d == 1 || d == 25) {
+                    res.pop_back();
+                    continue;
+                }
+            }
+            res.push_back(c);
+        }
+        return res;
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
