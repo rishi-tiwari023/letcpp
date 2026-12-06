@@ -1900,6 +1900,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 2097,
+            "title": "Valid Arrangement of Pairs",
+            "route": "/2097",
+            "difficulty": "Medium",
+            "description": "You are given a 0-indexed 2D integer array pairs, where pairs[i] = [start_i, end_i]. An arrangement of pairs is valid if, for every index i with 1 &lt;= i &lt; pairs.length, the condition end_(i-1)...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 2110,
             "title": "Number of Smooth Descent Periods of a Stock",
             "route": "/2110",
@@ -4376,5 +4385,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-05"
+    "lastUpdated": "2026-12-06"
 }
