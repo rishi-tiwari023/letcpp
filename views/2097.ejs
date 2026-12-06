@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 2097: Valid Arrangement of Pairs
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 2097: Valid Arrangement of Pairs (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                You are given a 0-indexed 2D integer array pairs, where pairs[i] = [start_i, end_i]. An
+                arrangement of pairs is valid if, for every index i with 1 &lt;= i &lt; pairs.length, the
+                condition end_(i-1) == start_i holds. Return any valid arrangement of pairs. The input is
+                guaranteed to have at least one valid arrangement.
+            </p>
+            <p><strong>Example:</strong>
+                Input: pairs = [[5,1],[4,5],[11,9],[9,4]]<br>
+                Output: [[11,9],[9,4],[4,5],[5,1]]<br>
+                Explanation: Each pair's end matches the next pair's start: 9 = 9, 4 = 4, and 5 = 5.
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class Solution {
+public:
+    vector&lt;vector&lt;int&gt;&gt; validArrangement(vector&lt;vector&lt;int&gt;&gt;&amp; pairs) {
+        unordered_map&lt;int, vector&lt;int&gt;&gt; adj;
+        unordered_map&lt;int, int&gt; deg;
+
+        for (auto&amp; p : pairs) {
+            adj[p[0]].push_back(p[1]);
+            deg[p[0]]++;
+            deg[p[1]]--;
+        }
+
+        int start = pairs[0][0];
+
+        for (auto&amp; [node, d] : deg) {
+            if (d == 1) {
+                start = node;
+                break;
+            }
+        }
+
+        vector&lt;int&gt; st{start}, path;
+
+        while (!st.empty()) {
+            int u = st.back();
+            auto&amp; edges = adj[u];
+
+            if (!edges.empty()) {
+                int v = edges.back();
+                edges.pop_back();
+                st.push_back(v);
+            } else {
+                path.push_back(u);
+                st.pop_back();
+            }
+        }
+
+        reverse(path.begin(), path.end());
+
+        vector&lt;vector&lt;int&gt;&gt; ans;
+
+        for (int i = 0; i + 1 &lt; path.size(); i++) {
+            ans.push_back({path[i], path[i + 1]});
+        }
+
+        return ans;
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
