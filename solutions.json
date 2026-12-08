@@ -2071,6 +2071,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 2256,
+            "title": "Minimum Average Difference",
+            "route": "/2256",
+            "difficulty": "Medium",
+            "description": "You are given a 0-indexed integer array nums of length n. The average difference of the index i is the absolute difference between the average of the first i + 1 elements of nums and the average of...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 2257,
             "title": "Count Unguarded Cells in the Grid",
             "route": "/2257",
@@ -4394,5 +4403,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-07"
+    "lastUpdated": "2026-12-08"
 }
