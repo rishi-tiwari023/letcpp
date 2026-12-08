@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 2256: Minimum Average Difference
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 2256: Minimum Average Difference (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                You are given a 0-indexed integer array nums of length n. The average difference of the
+                index i is the absolute difference between the average of the first i + 1 elements of nums
+                and the average of the last n - i - 1 elements. Both averages are rounded down to the
+                nearest integer. If the last n - i - 1 elements are empty, treat their average as 0. Return
+                the index with the minimum average difference. If there are multiple such indices, return the
+                smallest one.
+            </p>
+            <p><strong>Example:</strong>
+                Input: nums = [2,5,3,9,5,3]<br>
+                Output: 3<br>
+                Explanation: At index 3, the first 4 elements average to 19 / 4 = 4, and the last 2 elements
+                average to 8 / 2 = 4, so the difference is |4 - 4| = 0, which is the minimum.
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class Solution {
+public:
+    int minimumAverageDifference(vector&lt;int&gt;&amp; nums) {
+        int n = nums.size(), idx = 0;
+        long long sum = accumulate(nums.begin(), nums.end(), 0LL);
+        long long pref = 0, mn = LLONG_MAX;
+
+        for (int i = 0; i &lt; n; ++i) {
+            pref += nums[i];
+
+            long long diff = abs(pref / (i + 1) - (sum - pref) / max(n - i - 1, 1));
+
+            if (diff &lt; mn) {
+                mn = diff;
+                idx = i;
+            }
+        }
+
+        return idx;
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
