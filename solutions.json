@@ -2134,6 +2134,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 2301,
+            "title": "Match Substring After Replacement",
+            "route": "/2301",
+            "difficulty": "Medium",
+            "description": "You are given two strings s and sub, and an array of mappings where mappings[i] = [oldi, newi] means that a character oldi in sub may be replaced with newi. Each character in sub can be replaced at...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 2327,
             "title": "Number of People Aware of a Secret",
             "route": "/2327",
@@ -4403,5 +4412,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-08"
+    "lastUpdated": "2026-12-09"
 }
