@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 2301: Match Substring After Replacement
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 2301: Match Substring After Replacement (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                You are given two strings s and sub, and an array of mappings where mappings[i] = [oldi, newi]
+                means that a character oldi in sub may be replaced with newi. Each character in sub can be
+                replaced at most once, using a mapping that applies to it. Return true if it is possible to
+                make sub a substring of s after these replacements, and false otherwise.
+            </p>
+            <p><strong>Example:</strong>
+                Input: s = "fool3e7bar", sub = "leet", mappings = [["e","3"],["t","7"],["t","8"]]<br>
+                Output: true<br>
+                Explanation: Replace the 'e' in sub with '3' and the 't' in sub with '7'. Then sub becomes
+                "l3e7", which is a substring of s.
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class Solution {
+public:
+    bool matchReplacement(string s, string sub, vector&lt;vector&lt;char&gt;&gt;&amp; mappings) {
+        bool can[128][128] = {};
+
+        for (auto&amp; p : mappings) {
+            can[(unsigned char)p[0]][(unsigned char)p[1]] = true;
+        }
+
+        int n = s.size(), m = sub.size();
+
+        for (int i = 0; i &lt;= n - m; i++) {
+            bool ok = true;
+
+            for (int j = 0; j &lt; m; j++) {
+                if (sub[j] == s[i + j]) continue;
+
+                if (!can[(unsigned char)sub[j]][(unsigned char)s[i + j]]) {
+                    ok = false;
+                    break;
+                }
+            }
+
+            if (ok) return true;
+        }
+
+        return false;
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
