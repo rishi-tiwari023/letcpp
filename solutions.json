@@ -2125,6 +2125,15 @@
             "spaceComplexity": "O(n*m)"
         },
         {
+            "id": 2295,
+            "title": "Replace Elements in an Array",
+            "route": "/2295",
+            "difficulty": "Medium",
+            "description": "You are given a 0-indexed array nums that consists of n distinct positive integers. Apply m operations to the array, where in the ith operation you replace the number operations[i][0] with operatio...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 2300,
             "title": "Successful Pairs of Spells and Potions",
             "route": "/2300",
@@ -4412,5 +4421,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-09"
+    "lastUpdated": "2026-12-10"
 }
