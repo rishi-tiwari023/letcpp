@@ -4402,6 +4402,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 3983,
+            "title": "Subsequence After One Replacement",
+            "route": "/3983",
+            "difficulty": "Medium",
+            "description": "You are given two strings s and t. You may replace at most one character in s with any character. Return true if t can be made a subsequence of s after this operation, and false otherwise.",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 9999,
             "title": "Workflow Test",
             "route": "/9999",
@@ -4421,5 +4430,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-10"
+    "lastUpdated": "2026-12-11"
 }
