@@ -1549,6 +1549,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 1844,
+            "title": "Replace All Digits with Characters",
+            "route": "/1844",
+            "difficulty": "Medium",
+            "description": "You are given a 0-indexed string s that has lowercase letters at even indices and digits at odd indices. Define shift(c, x) as the character obtained by moving c forward x positions in the alphabet...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 1846,
             "title": "Maximum Element After Decreasing and Rearranging",
             "route": "/1846",
@@ -4439,5 +4448,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-12"
+    "lastUpdated": "2026-12-13"
 }
