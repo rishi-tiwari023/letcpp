@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 2088: Count Fertile Pyramids in a Land
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 2088: Count Fertile Pyramids in a Land (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                You are given a 0-indexed m x n binary matrix grid, where 1 means fertile land and 0 means
+                barren land. A pyramid is a set of fertile cells with a single apex cell at its top and a
+                base row of fertile cells below it, where each row widens by one cell on each side as you go
+                down. An inverted pyramid is the same shape flipped upside down. Count the number of pyramids
+                and inverted pyramids of height at least 1 that can be found in the grid, and return the total.
+            </p>
+            <p><strong>Example:</strong>
+                Input: grid = [[0,0,0],[1,1,1],[1,1,1]]<br>
+                Output: 2<br>
+                Explanation: The grid contains two valid pyramids in total, counting both upright and inverted
+                shapes.
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class Solution {
+public:
+    int countPyramids(vector&lt;vector&lt;int&gt;&gt;&amp; grid) {
+        int m = grid.size(), n = grid[0].size();
+
+        auto solve = [&amp;](auto&amp;&amp; rows) {
+            vector&lt;int&gt; prev(n + 2), curr(n + 2);
+            int res = 0;
+
+            for (const auto&amp; row : rows) {
+                for (int j = 0; j &lt; n; j++) {
+                    int mn = min({prev[j], prev[j + 1], prev[j + 2]});
+                    curr[j + 1] = row[j] * (mn + 1);
+                    res += row[j] * mn;
+                }
+                swap(prev, curr);
+            }
+
+            return res;
+        };
+
+        return solve(grid) + solve(grid | views::reverse);
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
