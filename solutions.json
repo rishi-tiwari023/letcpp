@@ -1882,6 +1882,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 2088,
+            "title": "Count Fertile Pyramids in a Land",
+            "route": "/2088",
+            "difficulty": "Medium",
+            "description": "You are given a 0-indexed m x n binary matrix grid, where 1 means fertile land and 0 means barren land. A pyramid is a set of fertile cells with a single apex cell at its top and a base row of fert...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 2089,
             "title": "Find Target Indices After Sorting Array",
             "route": "/2089",
@@ -4448,5 +4457,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-13"
+    "lastUpdated": "2026-12-14"
 }
