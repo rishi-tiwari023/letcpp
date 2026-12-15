@@ -1774,6 +1774,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 1992,
+            "title": "Find All Groups of Farmland",
+            "route": "/1992",
+            "difficulty": "Medium",
+            "description": "You are given a 0-indexed m x n binary matrix land, where a 0 is a forested hectare and a 1 is a farmland hectare. Farmland forms rectangular groups, and no two groups are adjacent. Find the coordi...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 2011,
             "title": "Final Value of Variable After Performing Operations",
             "route": "/2011",
@@ -4457,5 +4466,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-14"
+    "lastUpdated": "2026-12-15"
 }
