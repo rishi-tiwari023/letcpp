@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 3738: Longest Non-Decreasing Subarray After Replacing at Most One Element
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 3738: Longest Non-Decreasing Subarray After Replacing at Most One Element (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                You are given an integer array nums. You may replace at most one element of nums with any
+                integer. Return the length of the longest subarray of nums that is non-decreasing after this
+                operation (or without any replacement).
+            </p>
+            <p><strong>Example:</strong>
+                Input: nums = [1,2,3,1,2]<br>
+                Output: 4<br>
+                Explanation: Replace the element 1 at index 3 with 3. The array becomes [1,2,3,3,2], and the
+                subarray [1,2,3,3] is non-decreasing with length 4.
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class Solution {
+public:
+    int longestSubarray(vector&lt;int&gt;&amp; nums) {
+        int n = nums.size();
+        vector&lt;int&gt; dp(n);
+        dp[n - 1] = 1;
+
+        for (int i = n - 2; i &gt;= 0; i--) {
+            if (nums[i] &lt;= nums[i + 1])
+                dp[i] = dp[i + 1] + 1;
+            else
+                dp[i] = 1;
+        }
+
+        int res = dp[0];
+
+        for (int i = 1; i &lt; n; i++) {
+            if (nums[i] &gt;= nums[i - 1]) {
+                dp[i] = dp[i - 1];
+                continue;
+            } else {
+                if (i &gt; 1 &amp;&amp; nums[i - 1] &gt;= nums[i - 2] &amp;&amp;
+                    nums[i - 2] &lt;= nums[i]) {
+                    res = max(res, dp[i - 1] + dp[i]);
+                } else if (i &lt; n - 1 &amp;&amp; nums[i] &lt;= nums[i + 1] &amp;&amp;
+                           nums[i + 1] &gt;= nums[i - 1]) {
+                    res = max(res, dp[i - 1] + dp[i]);
+                } else {
+                    res = max(res, dp[i] + 1);
+                    res = max(res, dp[i - 1] + 1);
+                }
+            }
+        }
+
+        return res;
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
