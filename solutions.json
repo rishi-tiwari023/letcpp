@@ -4321,6 +4321,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 3872,
+            "title": "Longest Arithmetic Sequence After Changing At Most One Element",
+            "route": "/3872",
+            "difficulty": "Medium",
+            "description": "You are given an integer array nums. You may change at most one element of nums to any integer. Return the length of the longest subarray of nums that is an arithmetic sequence after this change (o...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 3875,
             "title": "Construct Uniform Parity Array I",
             "route": "/3875",
@@ -4475,5 +4484,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-16"
+    "lastUpdated": "2026-12-17"
 }
