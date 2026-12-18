@@ -3439,6 +3439,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 3500,
+            "title": "Minimum Cost to Divide Array Into Subarrays",
+            "route": "/3500",
+            "difficulty": "Medium",
+            "description": "You are given two integer arrays nums and cost of length n, and an integer k. Divide nums into one or more contiguous subarrays. The cost of dividing a subarray ending at index j, starting after in...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 3501,
             "title": "Maximize Active Section with Trade II",
             "route": "/3501",
@@ -4484,5 +4493,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
 }
