@@ -1720,6 +1720,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 1961,
+            "title": "Check If String Is a Prefix of Array",
+            "route": "/1961",
+            "difficulty": "Medium",
+            "description": "Given a string s and an array of strings words, determine whether s is a prefix string of words. A string s is a prefix string of words if s can be made by concatenating the first k strings in word...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 1967,
             "title": "Number of Strings That Appear as Substrings in Word",
             "route": "/1967",
@@ -4493,5 +4502,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-19"
 }
