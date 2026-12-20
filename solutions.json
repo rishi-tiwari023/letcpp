@@ -1954,6 +1954,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 2104,
+            "title": "Sum of Subarray Ranges",
+            "route": "/2104",
+            "difficulty": "Medium",
+            "description": "You are given an integer array nums. The range of a subarray is the difference between the largest and smallest element in the subarray. Return the sum of all subarray ranges of nums. A subarray is...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 2110,
             "title": "Number of Smooth Descent Periods of a Stock",
             "route": "/2110",
@@ -4502,5 +4511,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-19"
+    "lastUpdated": "2026-12-20"
 }
