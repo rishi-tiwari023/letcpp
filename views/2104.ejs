@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 2104: Sum of Subarray Ranges
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 2104: Sum of Subarray Ranges (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                You are given an integer array nums. The range of a subarray is the difference between the
+                largest and smallest element in the subarray. Return the sum of all subarray ranges of nums.
+                A subarray is a contiguous non-empty sequence of elements within an array.
+            </p>
+            <p><strong>Example:</strong>
+                Input: nums = [1,2,3]<br>
+                Output: 4<br>
+                Explanation: The six subarrays have ranges 0, 0, 0, 1, 1, and 2. Their sum is 4.
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class Solution {
+public:
+    long long subArrayRanges(vector&lt;int&gt;&amp; nums) {
+        int n = nums.size();
+        stack&lt;int&gt; mxSt, mnSt;
+        long long res = 0;
+
+        for (int i = 0; i &lt;= n; ++i) {
+            while (!mxSt.empty() &amp;&amp; (i == n || nums[mxSt.top()] &lt;= nums[i])) {
+                int idx = mxSt.top();
+                mxSt.pop();
+                int prev = mxSt.empty() ? -1 : mxSt.top();
+                res += 1LL * nums[idx] * (idx - prev) * (i - idx);
+            }
+
+            while (!mnSt.empty() &amp;&amp; (i == n || nums[mnSt.top()] &gt;= nums[i])) {
+                int idx = mnSt.top();
+                mnSt.pop();
+                int prev = mnSt.empty() ? -1 : mnSt.top();
+                res -= 1LL * nums[idx] * (idx - prev) * (i - idx);
+            }
+
+            if (i &lt; n) {
+                mxSt.push(i);
+                mnSt.push(i);
+            }
+        }
+
+        return res;
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
