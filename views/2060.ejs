@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 2060: Check if an Original String Exists Given Two Encoded Strings
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 2060: Check if an Original String Exists Given Two Encoded Strings (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                An original string consists of lowercase English letters. It can be encoded by repeatedly
+                replacing any non-empty substring with the number of characters in that substring, where the
+                digits are written in decimal. Given two encoded strings s1 and s2, return true if there exists
+                an original string that could be encoded to both s1 and s2, and false otherwise.
+            </p>
+            <p><strong>Example:</strong>
+                Input: s1 = "internationalization", s2 = "i18n"<br>
+                Output: true<br>
+                Explanation: "internationalization" is the original string. Replacing its 18-character substring
+                "nternationalizatio" with "18" gives "i18n", which matches s2.
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class Solution {
+public:
+    bool possiblyEquals(string s1, string s2) {
+        vector&lt;vector&lt;bitset&lt;2000&gt;&gt;&gt; vis(s1.size() + 1, vector&lt;bitset&lt;2000&gt;&gt;(s2.size() + 1));
+
+        auto expand = [](const string&amp; s, int i, auto&amp;&amp; nxt) {
+            for (int val = 0; isdigit(s[i]);) {
+                val = val * 10 + s[i++] - '0';
+                if (nxt(i, val)) return true;
+            }
+            return false;
+        };
+
+        function&lt;bool(int, int, int)&gt; dfs = [&amp;](int i, int j, int d) {
+            if (!s1[i] &amp;&amp; !s2[j]) return d == 0;
+            if (vis[i][j][d + 1000]) return false;
+            vis[i][j][d + 1000] = true;
+
+            if (isdigit(s1[i]))
+                return expand(s1, i, [&amp;](int k, int v) {
+                    return dfs(k, j, d + v);
+                });
+
+            if (isdigit(s2[j]))
+                return expand(s2, j, [&amp;](int k, int v) {
+                    return dfs(i, k, d - v);
+                });
+
+            if (d &lt; 0)
+                return s1[i] &amp;&amp; dfs(i + 1, j, d + 1);
+
+            if (d &gt; 0)
+                return s2[j] &amp;&amp; dfs(i, j + 1, d - 1);
+
+            return s1[i] == s2[j] &amp;&amp; dfs(i + 1, j + 1, 0);
+        };
+
+        return dfs(0, 0, 0);
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
