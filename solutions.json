@@ -1855,6 +1855,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 2060,
+            "title": "Check if an Original String Exists Given Two Encoded Strings",
+            "route": "/2060",
+            "difficulty": "Medium",
+            "description": "An original string consists of lowercase English letters. It can be encoded by repeatedly replacing any non-empty substring with the number of characters in that substring, where the digits are wri...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 2069,
             "title": "Walking Robot Simulation II",
             "route": "/2069",
@@ -4511,5 +4520,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-21"
 }
