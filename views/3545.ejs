@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 3545: Minimum Deletions for At Most K Distinct Characters
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 3545: Minimum Deletions for At Most K Distinct Characters (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                You are given a string s consisting of lowercase English letters and an integer k. You may
+                delete any characters from s. Return the minimum number of deletions needed so that s contains
+                at most k distinct characters.
+            </p>
+            <p><strong>Example:</strong>
+                Input: s = "abc", k = 2<br>
+                Output: 1<br>
+                Explanation: There are three distinct characters, so one of them must be removed entirely.
+                Deleting one 'a', 'b', or 'c' leaves two distinct characters, and the minimum is 1 deletion.
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class Solution {
+public:
+    int minDeletion(string s, int k) {
+        int n = s.size();
+        vector&lt;int&gt; cnt(26, 0);
+        for (char c : s) cnt[c - 'a']++;
+
+        vector&lt;int&gt; bucket(n + 1, 0);
+        int d = 0;
+        for (int x : cnt)
+            if (x) {
+                bucket[x]++;
+                d++;
+            }
+
+        int rem = max(0, d - k), res = 0;
+        for (int f = 1; f &lt;= n &amp;&amp; rem &gt; 0; f++) {
+            int take = min(bucket[f], rem);
+            res += take * f;
+            rem -= take;
+        }
+
+        return res;
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
