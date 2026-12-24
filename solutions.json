@@ -208,6 +208,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 319,
+            "title": "Bulb Switcher",
+            "route": "/319",
+            "difficulty": "Medium",
+            "description": "There are n bulbs that are initially off. In the first round, you turn on every bulb. In the second round, you toggle every second bulb. In the third round, you toggle every third bulb, and so on. ...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 326,
             "title": "Power of Three",
             "route": "/326",
@@ -4538,5 +4547,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-24"
 }
