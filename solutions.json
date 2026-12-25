@@ -343,6 +343,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 672,
+            "title": "Bulb Switcher II",
+            "route": "/672",
+            "difficulty": "Medium",
+            "description": "There is a room with n lights, numbered 1 to n, all initially on. There are four buttons. Button 1 flips the status of all lights. Button 2 flips the status of all even-numbered lights. Button 3 fl...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 678,
             "title": "Valid Parenthesis String",
             "route": "/678",
@@ -4547,5 +4556,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-25"
 }
