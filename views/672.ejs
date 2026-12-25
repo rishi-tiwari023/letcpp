@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 672: Bulb Switcher II
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 672: Bulb Switcher II (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                There is a room with n lights, numbered 1 to n, all initially on. There are four buttons. Button 1
+                flips the status of all lights. Button 2 flips the status of all even-numbered lights. Button 3
+                flips the status of all odd-numbered lights. Button 4 flips the status of lights numbered 1, 4,
+                7, and so on. You must press exactly presses buttons in total, and each press can be any of the
+                four buttons. Return the number of different possible statuses of the lights after exactly
+                presses presses.
+            </p>
+            <p><strong>Example:</strong>
+                Input: n = 1, presses = 1<br>
+                Output: 2<br>
+                Explanation: The light can end up on (by pressing button 2, which flips no lights) or off (by
+                pressing button 1).
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">int dp[4][4];
+
+class Solution {
+public:
+    void init() {
+        if (dp[0][1]) return;
+        fill_n(&amp;dp[0][1], 3, 1);
+        dp[1][1] = 2, dp[1][2] = 3, dp[1][3] = 4;
+        dp[2][1] = 2, dp[2][2] = 4, dp[2][3] = 7;
+        dp[3][1] = 2, dp[3][2] = 4, dp[3][3] = 8;
+    }
+
+    int flipLights(int a, int b) {
+        init();
+        a = min(a, 3);
+        b = min(b, 3);
+        return dp[b][a];
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
