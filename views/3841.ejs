@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 3842: Toggle Light Bulbs
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 3842: Toggle Light Bulbs (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                You are given an integer array bulbs, where each element is the number of a light bulb numbered
+                from 1 to 100. All bulbs start off. For each element in bulbs, toggle the state of that bulb.
+                Return a sorted list of the bulbs that are on after all toggles, with no duplicates.
+            </p>
+            <p><strong>Example:</strong>
+                Input: bulbs = [10,30,20,10]<br>
+                Output: [20,30]<br>
+                Explanation: Bulb 10 is toggled twice, so it ends off. Bulbs 30 and 20 are toggled once each,
+                so they end on.
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class Solution {
+public:
+    vector&lt;int&gt; toggleLightBulbs(vector&lt;int&gt;&amp; bulbs) {
+        bitset&lt;101&gt; bits = 0;
+        for (int x : bulbs)
+            bits[x].flip();
+
+        int k = 0;
+        for (int i = bits._Find_first(); i &lt; 101; i = bits._Find_next(i))
+            bulbs[k++] = i;
+
+        bulbs.resize(k);
+        return bulbs;
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
