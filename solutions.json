@@ -4348,6 +4348,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 3841,
+            "title": "Toggle Light Bulbs",
+            "route": "/3841",
+            "difficulty": "Medium",
+            "description": "You are given an integer array bulbs, where each element is the number of a light bulb numbered from 1 to 100. All bulbs start off. For each element in bulbs, toggle the state of that bulb. Return ...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 3842,
             "title": "Palindromic Path Queries in a Tree",
             "route": "/3842",
@@ -4556,5 +4565,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2026-12-26"
 }
