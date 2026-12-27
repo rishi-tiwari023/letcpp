@@ -4465,6 +4465,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 3894,
+            "title": "Problem 3894",
+            "route": "/3894",
+            "difficulty": "Medium",
+            "description": "",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 3903,
             "title": "Smallest Stable Index I",
             "route": "/3903",
@@ -4565,5 +4574,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-26"
+    "lastUpdated": "2026-12-27"
 }
