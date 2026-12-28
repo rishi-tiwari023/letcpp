@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 3964: Minimum Lights to Illuminate a Road
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 3964: Minimum Lights to Illuminate a Road (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                A road has n positions numbered from 0 to n - 1. You are given an array lights, where lights[i]
+                is the illumination range of a street light at position i, or 0 if there is no light there. A
+                light with range r at position i illuminates every position from i - r to i + r. You may add
+                extra lights, each with range 1, at any positions. Return the minimum number of extra lights
+                needed so that every position on the road is illuminated.
+            </p>
+            <p><strong>Example:</strong>
+                Input: lights = [0,0,0,0,0]<br>
+                Output: 2<br>
+                Explanation: Place one light at position 1, which illuminates positions 0 to 2, and one light at
+                position 4, which illuminates positions 3 to 5. All five positions are covered.
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class Solution {
+public:
+    int minLights(vector&lt;int&gt;&amp; lights) {
+        int n = lights.size();
+        vector&lt;int&gt; diff(n + 1), cover(n + 1);
+
+        for (int i = 0; i &lt; n; ++i)
+            if (int r = lights[i]) {
+                diff[max(0, i - r)]++;
+                diff[min(n, i + r + 1)]--;
+            }
+
+        partial_sum(diff.begin(), diff.end(), cover.begin());
+
+        int ans = 0;
+        for (int i = 0; i &lt; n;)
+            if (cover[i]) {
+                ++i;
+            } else {
+                ++ans;
+                i += 3;
+            }
+
+        return ans;
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
