@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 3530: Maximum Profit from Valid Topological Order in DAG
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 3530: Maximum Profit from Valid Topological Order in DAG (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                You are given an integer n, a directed acyclic graph with n nodes numbered from 0 to n - 1, and an
+                array edges where edges[i] = [u, v] means there is a directed edge from u to v. You are also given
+                an array score, where score[i] is the score of node i. A topological order assigns each node a
+                distinct position from 1 to n, such that for every edge [u, v], the position of u is smaller than
+                the position of v. The profit of an order is the sum of position * score[node] over all nodes.
+                Return the maximum profit over all valid topological orders.
+            </p>
+            <p><strong>Example:</strong>
+                Input: n = 3, edges = [[0,1],[0,2]], score = [1,6,3]<br>
+                Output: 25<br>
+                Explanation: Node 0 must come first. The order 0, 2, 1 gives profit 1 * 1 + 2 * 3 + 3 * 6 = 25,
+                which is larger than the order 0, 1, 2, which gives 22.
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class Solution {
+public:
+    int maxProfit(int n, vector&lt;vector&lt;int&gt;&gt;&amp; edges, vector&lt;int&gt;&amp; score) {
+        if (edges.empty()) {
+            sort(score.begin(), score.end());
+            int res = 0;
+            for (int i = 0; i &lt; n; ++i)
+                res += (i + 1) * score[i];
+            return res;
+        }
+
+        vector&lt;int&gt; req(n);
+        for (auto&amp; e : edges)
+            req[e[1]] |= 1 &lt;&lt; e[0];
+
+        int full = (1 &lt;&lt; n) - 1;
+        vector&lt;int&gt; dp(1 &lt;&lt; n, -1);
+        dp[0] = 0;
+
+        for (int mask = 0; mask &lt; full; ++mask) {
+            if (dp[mask] &lt; 0)
+                continue;
+
+            int rank = __builtin_popcount(mask) + 1;
+
+            for (int bits = full ^ mask; bits; bits &amp;= bits - 1) {
+                int u = __builtin_ctz(bits);
+                if ((mask &amp; req[u]) != req[u])
+                    continue;
+
+                int nxt = mask | (1 &lt;&lt; u);
+                dp[nxt] = max(dp[nxt], dp[mask] + rank * score[u]);
+            }
+        }
+
+        return dp[full];
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
