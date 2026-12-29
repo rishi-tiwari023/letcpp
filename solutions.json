@@ -3619,6 +3619,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 3530,
+            "title": "Maximum Profit from Valid Topological Order in DAG",
+            "route": "/3530",
+            "difficulty": "Medium",
+            "description": "You are given an integer n, a directed acyclic graph with n nodes numbered from 0 to n - 1, and an array edges where edges[i] = [u, v] means there is a directed edge from u to v. You are also given...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 3531,
             "title": "Count Covered Buildings",
             "route": "/3531",
@@ -4583,5 +4592,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-28"
+    "lastUpdated": "2026-12-29"
 }
