@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 3894: Traffic Signal Color
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 3894: Traffic Signal Color (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                Given an integer t representing the number of seconds since a traffic signal started its cycle,
+                return the color that the signal shows. The signal is "Green" when t is 0, "Orange" when t is 30,
+                and "Red" when t is greater than 30 and at most 90. For any other value of t, return "Invalid".
+            </p>
+            <p><strong>Example:</strong>
+                Input: t = 30<br>
+                Output: "Orange"<br>
+                Explanation: At t = 30 seconds the signal switches to orange.
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class Solution {
+public:
+    string trafficSignal(int t) {
+        if (t == 0)
+            return "Green";
+        if (t == 30)
+            return "Orange";
+        if (30 &lt; t &amp;&amp; t &lt;= 90)
+            return "Red";
+        return "Invalid";
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
