@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 2053: Kth Distinct String in an Array
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 2053: Kth Distinct String in an Array (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                A distinct string is a string that is present only once in an array. Given an array of strings arr
+                and an integer k, return the kth distinct string present in arr, where the distinct strings are
+                ordered by their first appearance in arr. If there are fewer than k distinct strings, return an
+                empty string "".
+            </p>
+            <p><strong>Example:</strong>
+                Input: arr = ["d","b","c","b","c","a"], k = 2<br>
+                Output: "a"<br>
+                Explanation: The distinct strings are "d" and "a", in that order. The 2nd distinct string is "a".
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class Solution {
+public:
+    string kthDistinct(vector&lt;string&gt;&amp; arr, int k) {
+        unordered_map&lt;string, int&gt; cnt;
+        for (const string&amp; s : arr)
+            cnt[s]++;
+
+        for (const string&amp; s : arr) {
+            if (cnt[s] == 1 &amp;&amp; --k == 0)
+                return s;
+        }
+        return "";
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
