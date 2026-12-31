@@ -1531,6 +1531,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 1791,
+            "title": "Find Center of Star Graph",
+            "route": "/1791",
+            "difficulty": "Medium",
+            "description": "There is an undirected star graph consisting of n nodes labeled from 1 to n. A star graph has one center node connected to every other node, with exactly n - 1 edges. You are given a 2D integer arr...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 1792,
             "title": "Maximum Average Pass Ratio",
             "route": "/1792",
@@ -4601,5 +4610,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
 }
