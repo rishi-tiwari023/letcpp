@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        LeetCode 278: First Bad Version
+    </title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/solution.js"></script>
+</head>
+
+<body>
+    <main>
+        <h1>LeetCode 278: First Bad Version (C++)</h1>
+        <div class="problem-description">
+            <p><strong>Problem:</strong>
+                You are a product manager leading a team that is developing a new product. Each version of the
+                product is built on the previous version, so once a version is bad, every later version is also
+                bad. The versions are numbered from 1 to n. You are given an API bool isBadVersion(version) that
+                returns whether the given version is bad. Find the first bad version while minimizing the number
+                of calls to the API.
+            </p>
+            <p><strong>Example:</strong>
+                Input: n = 5, bad = 4<br>
+                Output: 4<br>
+                Explanation: isBadVersion(3) returns false and isBadVersion(4) returns true, so version 4 is the
+                first bad version.
+            </p>
+        </div>
+        <div class="code-container">
+            <button class="copy-button" onclick="copyCode(this)">Copy Code</button>
+            <pre><code class="language-cpp">class Solution {
+public:
+    int firstBadVersion(int n) {
+        auto nums = views::iota(1, n);
+        return ranges::lower_bound(nums, true, {}, isBadVersion) - nums.begin() + 1;
+    }
+};</code></pre>
+        </div>
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+</body>
+
+</html>
