@@ -199,6 +199,15 @@
             "spaceComplexity": "O(1)"
         },
         {
+            "id": 278,
+            "title": "First Bad Version",
+            "route": "/278",
+            "difficulty": "Medium",
+            "description": "You are a product manager leading a team that is developing a new product. Each version of the product is built on the previous version, so once a version is bad, every later version is also bad. T...",
+            "timeComplexity": "O(n)",
+            "spaceComplexity": "O(1)"
+        },
+        {
             "id": 301,
             "title": "Remove Invalid Parentheses",
             "route": "/301",
@@ -4610,5 +4619,5 @@
         }
     ],
     "totalCount": 192,
-    "lastUpdated": "2026-12-31"
+    "lastUpdated": "2027-01-01"
 }
